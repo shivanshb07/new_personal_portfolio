@@ -1,0 +1,425 @@
+@import "tailwindcss";
+
+/* ---------- Theme: silver, dark by default ---------- */
+:root {
+  --bg: #0a0a0b;
+  --bg2: #141416;
+  --line: #2a2a2e;
+  --fg: #f2f2f3;
+  --mut: #a1a1a8;
+  --inv: #0a0a0b;
+  --acc: #d4d4d8;
+  --s1: #8e8e93;
+  --s2: #f5f5f7;
+  --silver: linear-gradient(100deg, #8e8e93, #f5f5f7 40%, #9a9aa0 65%, #e4e4e7);
+  --glow: rgb(255 255 255 / 0.07);
+  --glow2: #5d5d66;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  /* Page content waits this long so it enters as the loader lifts. */
+  --boot: 1.7s;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #f4f4f5;
+  --bg2: #e6e6e9;
+  --line: #cdcdd2;
+  --fg: #0b0b0c;
+  --mut: #52525a;
+  --inv: #f4f4f5;
+  --acc: #3f3f46;
+  --s1: #1f1f23;
+  --s2: #8a8a92;
+  --silver: linear-gradient(100deg, #2b2b30, #8a8a92 40%, #1f1f23 65%, #5f5f66);
+  --glow: rgb(0 0 0 / 0.06);
+  --glow2: #c4c4cc;
+  color-scheme: light;
+}
+
+/* Makes the theme available as Tailwind classes: bg-bg, text-mut, border-line... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-mut: var(--mut);
+  --color-inv: var(--inv);
+  --color-acc: var(--acc);
+  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    transition: background 0.6s, color 0.6s;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 56px);
+  }
+  .label {
+    font: 400 12px var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mut);
+  }
+  .heading {
+    font: 700 clamp(36px, 6vw, 80px) / 1 var(--font-display);
+    letter-spacing: -0.04em;
+  }
+  .silver {
+    background: var(--silver) 0 0 / 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: shine 6s linear infinite;
+  }
+  @media (hover: hover) {
+    .silver:hover {
+      animation-duration: 1.5s;
+    }
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font: 600 15px var(--font-sans);
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 12px;
+    font: 500 13px var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mut);
+    transition: color 0.3s;
+  }
+  @media (hover: hover) {
+    .nav-link:hover {
+      color: var(--acc);
+    }
+  }
+  .nav-link[aria-current] {
+    color: var(--fg);
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 12px 9px;
+    height: 1px;
+    background: var(--acc);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s;
+  }
+  @media (hover: hover) {
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+}
+
+.nav-link[aria-current]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- Section pieces ---------- */
+@layer components {
+  .card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--bg2);
+  }
+  @media (hover: hover) {
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--acc);
+    }
+  }
+  .card .picture {
+    transition: transform 0.8s var(--ease);
+  }
+  @media (hover: hover) {
+    .card:hover .picture {
+      transform: scale(1.04);
+    }
+  }
+  .chip {
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: 500 13px var(--font-mono);
+  }
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--mut);
+  }
+  .underline-sweep {
+    background: linear-gradient(var(--acc), var(--acc)) 0 100% / 0 3px no-repeat;
+    transition: background-size 0.6s var(--ease);
+  }
+  @media (hover: hover) {
+    .underline-sweep:hover {
+      background-size: 100% 3px;
+    }
+  }
+  .word {
+    transition: color 0.25s, text-shadow 0.25s;
+  }
+  @media (hover: hover) {
+    .word:hover {
+      color: var(--fg);
+      text-shadow: 0 0 20px var(--glow2);
+    }
+  }
+
+  /* Rows and social cards fill with colour on hover. */
+  .row,
+  .social {
+    position: relative;
+    isolation: isolate;
+  }
+  .row {
+    transition: padding 0.5s var(--ease);
+  }
+  @media (hover: hover) {
+    .row:hover {
+      padding-left: 20px;
+    }
+  }
+  .row::before,
+  .social::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transition: transform 0.5s var(--ease);
+  }
+  .row::before {
+    background: var(--bg2);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .social::before {
+    background: var(--fg);
+    transform: translateY(101%);
+  }
+  @media (hover: hover) {
+    .row:hover::before,
+    .social:hover::before {
+      transform: none;
+    }
+  }
+  .social * {
+    transition: color 0.3s, transform 0.5s var(--ease);
+  }
+  @media (hover: hover) {
+    .social:hover .arrow {
+      transform: translate(6px, -6px);
+    }
+  }
+}
+@media (hover: hover) {
+  .social:hover,
+  .social:hover * {
+    color: var(--inv);
+  }
+}
+
+/* Things rise, and About words light up, as they scroll into view. Browsers
+   without scroll-driven animations simply show everything. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+  .word {
+    animation: light-up linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+  }
+}
+
+/* Cards side by side arrive one after another. */
+@media (min-width: 760px) {
+  .stagger-2 > :nth-child(2n),
+  .stagger-3 > :nth-child(3n + 2) {
+    animation-range: entry 12% entry 57%;
+  }
+  .stagger-3 > :nth-child(3n) {
+    animation-range: entry 24% entry 69%;
+  }
+}
+
+/* ---------- Touch ---------- */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+.btn,
+.icon-btn,
+.card {
+  transition: transform 0.4s var(--ease), scale 0.25s var(--ease), border-color 0.4s;
+}
+.btn:active,
+.icon-btn:active {
+  scale: 0.95;
+}
+a.card:active {
+  scale: 0.98;
+  border-color: var(--acc);
+}
+
+/* ---------- Background ---------- */
+.dots {
+  background: radial-gradient(var(--line) 1.2px, transparent 1.2px) 0 0 / 28px 28px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, #000 20%, transparent 75%);
+}
+.blob {
+  position: absolute;
+  width: 46vw;
+  height: 46vw;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.28;
+  background: var(--glow2);
+}
+@media (max-width: 760px) {
+  .blob {
+    width: 80vw;
+    height: 80vw;
+    filter: blur(70px);
+  }
+}
+.blob-1 {
+  top: -16vw;
+  left: -12vw;
+  animation: float-1 24s ease-in-out infinite alternate;
+}
+.blob-2 {
+  bottom: -18vw;
+  right: -14vw;
+  animation: float-2 30s ease-in-out infinite alternate;
+}
+
+/* ---------- Loader and SB logo ---------- */
+.loader {
+  animation: lift 0.8s 1.8s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+.loader-bar {
+  animation: fill 1.3s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.logo-ring {
+  stroke-dasharray: 1;
+  animation: draw 1s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+@media (hover: hover) {
+  .brand:hover .logo-ring {
+    animation: redraw 0.8s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+}
+.loader .logo-letter {
+  transform-box: fill-box;
+  animation: rise 0.7s 0.6s var(--ease) both;
+}
+.loader .logo-letter + .logo-letter {
+  animation-delay: 0.72s;
+}
+
+/* ---------- Entrances and loops ---------- */
+.enter {
+  animation: rise 0.9s var(--ease) both;
+  animation-delay: calc(var(--boot) + var(--d, 0s));
+}
+.letter {
+  display: inline-block;
+  transition: transform 0.5s var(--ease);
+}
+@media (hover: hover) {
+  .letter:hover {
+    transform: translateY(-12%) rotate(-6deg) scale(1.08);
+  }
+}
+/* These turn around the centre of the whole drawing. */
+.spin,
+.spin-back,
+.meridian {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: spin 18s linear infinite;
+}
+.spin-back {
+  animation-duration: 26s;
+  animation-direction: reverse;
+}
+.meridian {
+  animation: meridian 8s linear infinite;
+}
+.marquee {
+  animation: slide 28s linear infinite;
+}
+.marquee-back {
+  animation-direction: reverse;
+}
+
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes redraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fill { from { transform: scaleX(0); } }
+@keyframes lift { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes rise { from { opacity: 0; transform: translateY(48px); } }
+@keyframes shine { to { background-position: -200% 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes meridian { 50% { transform: scaleX(-1); } }
+@keyframes light-up { from { opacity: 0.22; } }
+@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes float-1 { to { transform: translate(18vw, 14vw); } }
+@keyframes float-2 { to { transform: translate(-16vw, -12vw); } }
+
+/* Visitors who ask their device for less motion get a still page. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .loader { display: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
