@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import { skills } from "@/content/site";
+import { skillLogos } from "@/content/skill-logos";
 import { Section } from "../Section";
 
 export function Skills() {
@@ -10,13 +12,28 @@ export function Skills() {
             <h3 className="font-display text-[22px] font-semibold">{group.title}</h3>
             <ul className="flex flex-wrap gap-2">
               {group.items.map((item) => (
-                <li key={item} className="chip">{item}</li>
+                <Skill key={item} name={item} />
               ))}
             </ul>
           </div>
         ))}
       </div>
     </Section>
+  );
+}
+
+/** A skill chip, with its logo when it has one. */
+function Skill({ name }: { name: string }) {
+  const logo = skillLogos[name];
+  if (!logo) return <li className="chip">{name}</li>;
+  const colours = { "--brand": logo.brand, "--brand-light": logo.brandLight ?? logo.brand } as CSSProperties;
+  return (
+    <li className="chip inline-flex items-center gap-2" style={colours}>
+      <svg viewBox={logo.viewBox} aria-hidden className="chip-logo size-4 shrink-0 fill-current">
+        <path d={logo.path} />
+      </svg>
+      {name}
+    </li>
   );
 }
 

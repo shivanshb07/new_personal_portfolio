@@ -192,6 +192,30 @@
     border-radius: 999px;
     font: 500 13px var(--font-mono);
   }
+  /* Post cards show the post's photo, which zooms in slowly on hover. */
+  .post-photo {
+    transition: transform 0.8s var(--ease);
+  }
+  @media (hover: hover) {
+    .post-card:hover .post-photo {
+      transform: scale(1.06);
+    }
+  }
+  /* Skill logos sit in silver, then take their brand colour on hover. */
+  .chip-logo {
+    --hover: var(--brand);
+    color: var(--acc);
+    transition: color 0.3s, transform 0.4s var(--ease);
+  }
+  [data-theme="light"] .chip-logo {
+    --hover: var(--brand-light);
+  }
+  @media (hover: hover) {
+    .chip:hover .chip-logo {
+      color: var(--hover);
+      transform: scale(1.15);
+    }
+  }
   .outline-text {
     color: transparent;
     -webkit-text-stroke: 1px var(--mut);

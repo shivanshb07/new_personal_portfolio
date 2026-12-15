@@ -58,9 +58,9 @@ export const about = {
 
 /** These also fill the scrolling strip under the first screen. */
 export const skills = [
-  { title: "Languages", items: ["[Skill 1]", "[Skill 2]", "[Skill 3]", "[Skill 4]"] },
-  { title: "Frameworks & tools", items: ["[Skill 5]", "[Skill 6]", "[Skill 7]", "[Skill 8]"] },
-  { title: "Design & other", items: ["[Skill 9]", "[Skill 10]", "[Skill 11]", "[Skill 12]"] },
+  { title: "Languages", items: ["Java", "Python", "SQL"] },
+  { title: "Backend", items: ["Spring Boot", "Microservices", "Kafka", "REST APIs"] },
+  { title: "AI & LLMs", items: ["AI/ML", "LLMs", "RAG", "LangChain", "LangGraph"] },
 ];
 
 /** Newest first. */
@@ -167,10 +167,29 @@ export const highlights = [
 ];
 
 /** `url` is the full link to the post, starting with https:// */
+/** `image` is the post's photo in public/images/posts, shown as the card's background. */
 export const posts = [
-  { date: "[Post date]", title: "[Post title or first line]", excerpt: "[Short excerpt from the post.]", url: "" },
-  { date: "[Post date]", title: "[Post title or first line]", excerpt: "[Short excerpt from the post.]", url: "" },
-  { date: "[Post date]", title: "[Post title or first line]", excerpt: "[Short excerpt from the post.]", url: "" },
+  {
+    date: "Sep 2025",
+    title: "The end of one chapter is just the start of another",
+    excerpt: "Four years at Chitkara University (2021–2025): I completed my B.E. in Computer Science and Engineering.",
+    url: "https://www.linkedin.com/posts/shivansh-bahl_convocation-engineering-engineeringdegree-ugcPost-7368184285511520258-oZ9a/",
+    image: "/images/posts/graduation.jpg",
+  },
+  {
+    date: "Dec 2025",
+    title: "Rising Star in Project Management",
+    excerpt: "Receiving this award at Radiansys, where I grew into a project management role, has been a meaningful milestone.",
+    url: "https://www.linkedin.com/posts/shivansh-bahl_awardwinning-annualday-radiansys-ugcPost-7411684746050777088-D1G7/",
+    image: "/images/posts/rising-star.jpg",
+  },
+  {
+    date: "Jul 2024",
+    title: "Grind it, until you achieve it",
+    excerpt: "I was selected as a Software Test Engineer Trainee at SalesCode.ai, through campus placement at Chitkara University.",
+    url: "https://www.linkedin.com/posts/shivansh-bahl_salescodeai-salescode-newjob-ugcPost-7214506920437534720-yR6h/",
+    image: "/images/posts/salescode.jpg",
+  },
 ];
 
 /** `url` is the full link to your profile, starting with https:// */
