@@ -14,7 +14,7 @@ export const site = {
   description: "The personal portfolio of Shivansh Bahl.",
   status: "[Open to opportunities]",
   intro: "[Your one-line intro: what you do and what you care about building.]",
-  email: "[your@email.com]",
+  email: "shivbahl2003@gmail.com",
   year: 2026,
   photo: "/images/shivansh.jpg",
 };

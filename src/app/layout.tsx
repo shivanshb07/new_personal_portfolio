@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { AskSB } from "@/components/AskSB";
 import { Background } from "@/components/Background";
 import { Header } from "@/components/Header";
 import { Loader } from "@/components/Loader";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </span>
             <a href="#top" className="hover:text-fg">Back to top ↑</a>
           </footer>
+          <AskSB />
         </TransitionProvider>
       </body>
     </html>
