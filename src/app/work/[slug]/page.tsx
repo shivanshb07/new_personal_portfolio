@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   return (
     <main className="relative">
       <article className="wrap flex flex-col gap-8 py-[clamp(32px,6vw,64px)]">
-        <TransitionLink href="/#work" label="All work" className="label inline-flex min-h-11 items-center self-start hover:text-fg">
+        <TransitionLink href="/work" label="All work" className="label inline-flex min-h-11 items-center self-start hover:text-fg">
           ← Back to all work
         </TransitionLink>
         <p className="enter label">

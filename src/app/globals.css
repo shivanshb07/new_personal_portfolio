@@ -442,6 +442,15 @@ a.card:active {
 @keyframes float-2 { to { transform: translate(-16vw, -12vw); } }
 
 /* Visitors who ask their device for less motion get a still page. */
+/* The 0 of the 404 page: the SB emblem, rocking gently. */
+.nf-zero {
+  width: 0.72em;
+  height: 0.72em;
+  display: inline-flex;
+  animation: nf-wobble 4s ease-in-out infinite;
+}
+@keyframes nf-wobble { 50% { transform: rotate(-8deg) translateY(-4%); } }
+
 /* Ask SB chat, bottom right. It sits under the header and its menu. */
 .ask-launcher {
   position: fixed;

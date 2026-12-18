@@ -9,7 +9,7 @@ import { TransitionLink } from "./Transition";
 import { useActiveSection } from "./useActiveSection";
 
 const menuLinks = [
-  ...sections.map((s) => ({ href: `/#${s.id}`, label: s.nav })),
+  ...sections.map((s) => ({ href: `/${s.id}`, label: s.nav })),
   { href: "/resume", label: "Resume" },
 ];
 
@@ -55,7 +55,7 @@ export function Header() {
           {sections.map((s) => (
             <TransitionLink
               key={s.id}
-              href={`/#${s.id}`}
+              href={`/${s.id}`}
               label={s.nav}
               aria-current={active === s.id ? "location" : undefined}
               className="nav-link"
@@ -108,7 +108,7 @@ export function Header() {
                   key={link.href}
                   {...link}
                   onClick={() => setOpen(false)}
-                  aria-current={link.href === `/#${active}` ? "location" : undefined}
+                  aria-current={link.href === `/${active}` ? "location" : undefined}
                   className="enter font-display text-[40px] leading-tight font-bold tracking-tight aria-[current]:text-mut"
                   style={{ "--boot": "0s", "--d": `${i * 0.04}s` } as CSSProperties}
                 >

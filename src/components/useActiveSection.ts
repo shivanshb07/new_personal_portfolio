@@ -2,11 +2,12 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { sectionFromPath } from "@/content/paths";
 import { sections } from "@/content/site";
 
 /** The id of the section crossing the middle of the screen, or "" if there is none. */
 export function useActiveSection() {
-  const pathname = usePathname();
+  const onHomePage = sectionFromPath(usePathname()) !== null;
   const [active, setActive] = useState("");
 
   useEffect(() => {
@@ -26,7 +27,7 @@ export function useActiveSection() {
       observer.disconnect();
       setActive("");
     };
-  }, [pathname]);
+  }, [onHomePage]);
 
   return active;
 }

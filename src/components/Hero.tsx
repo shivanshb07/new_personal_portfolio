@@ -3,6 +3,7 @@ import { site } from "@/content/site";
 import { SilverGradient } from "./Logo";
 import { Picture } from "./Picture";
 import { Tilt } from "./Tilt";
+import { TransitionLink } from "./Transition";
 
 const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as CSSProperties;
 
@@ -61,13 +62,13 @@ export function Hero() {
       </p>
 
       <div className="enter flex flex-wrap gap-3" style={delay(0.3)}>
-        <a href="#work" className="btn bg-fg text-inv">
+        <TransitionLink href="/work" label="Work" className="btn bg-fg text-inv">
           See my work
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <path d="M12 5v14M6 13l6 6 6-6" />
           </svg>
-        </a>
-        <a href="#contact" className="btn border border-line">Get in touch</a>
+        </TransitionLink>
+        <TransitionLink href="/contact" label="Contact" className="btn border border-line">Get in touch</TransitionLink>
       </div>
     </section>
   );

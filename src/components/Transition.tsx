@@ -3,6 +3,7 @@
 import { motion, MotionConfig, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { pathForSection, scrollToSection, sectionFromPath } from "@/content/paths";
 import {
   createContext,
   startTransition,
@@ -95,10 +96,10 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
   );
 }
 
-/** Scrolls to the top of the page and drops any #section from the address. */
+/** Scrolls to the top of the page. On the one-page site the address goes back to /. */
 export function scrollToTop() {
-  scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+  scrollToSection("");
+  if (sectionFromPath(location.pathname) !== null && location.pathname !== "/") history.replaceState(history.state, "", "/");
 }
 
 /** The footer link back to the top of the page. */
@@ -118,20 +119,16 @@ export function TransitionLink({ href, label, ...props }: ComponentProps<typeof 
       href={href}
       onNavigate={(e) => {
         const target = new URL(href, location.href);
-        if (target.pathname === location.pathname) {
-          // A link to this page with no section goes back to the top, and clears the section from the address.
-          if (!target.hash) {
-            e.preventDefault();
-            scrollToTop();
-            return;
-          }
-          // Next.js ignores a repeat click on the same section, so scroll there ourselves.
-          if (target.hash && target.hash === location.hash) {
-            e.preventDefault();
-            document.getElementById(target.hash.slice(1))?.scrollIntoView();
-          }
+        const section = sectionFromPath(target.pathname);
+        // Already on the one-page site: scroll to the section and update the address, without loading a page.
+        if (section !== null && sectionFromPath(location.pathname) !== null) {
+          e.preventDefault();
+          const path = pathForSection(section);
+          if (location.pathname !== path) history.pushState(history.state, "", path);
+          scrollToSection(section);
           return;
         }
+        if (target.pathname === location.pathname) return;
         e.preventDefault();
         go({ href, label });
       }}

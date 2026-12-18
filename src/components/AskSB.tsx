@@ -211,7 +211,7 @@ function Emblem({ size, launcher }: { size: number; launcher?: boolean }) {
       ) : (
         <circle className="spin" cx="60" cy="60" r="54" fill="none" stroke="var(--acc)" strokeWidth="5" strokeDasharray="2 9" />
       )}
-      <g fontFamily="var(--font-space-grotesk), sans-serif" fontWeight="700" fontSize={launcher ? 36 : 44} fill={fill} textAnchor="middle">
+      <g style={{ fontFamily: "var(--font-display)" }} fontWeight="700" fontSize={launcher ? 36 : 44} fill={fill} textAnchor="middle">
         <text x={launcher ? 44 : 42} y={launcher ? 73 : 76}>S</text>
         <text x={launcher ? 74 : 76} y={launcher ? 73 : 76}>B</text>
       </g>
