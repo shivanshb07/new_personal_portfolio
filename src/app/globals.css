@@ -513,7 +513,10 @@ a.card:active {
 /* The questions left after the first one, on a frosted rail joined to the chat's left side. */
 .ask-rail {
   width: 250px;
-  margin: 28px 0;
+  /* Runs from the middle of the chat down towards its bottom. */
+  align-self: flex-end;
+  height: 50%;
+  margin-bottom: 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -521,10 +524,9 @@ a.card:active {
   border: 1px solid var(--line);
   border-right: 0;
   border-radius: 20px 0 0 20px;
-  background: color-mix(in srgb, var(--bg2) 55%, transparent);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  box-shadow: -18px 24px 50px rgb(0 0 0 / 0.3);
+  background: color-mix(in srgb, var(--bg2) 40%, transparent);
+  backdrop-filter: blur(28px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), -18px 24px 50px rgb(0 0 0 / 0.3);
   animation: ask-rail 0.5s var(--ease) both;
 }
 .ask-rail-list {
@@ -568,6 +570,7 @@ a.card:active {
     bottom: 0;
     z-index: 1;
     width: auto;
+    height: auto;
     margin: 0;
     gap: 8px;
     padding: 12px 0 calc(12px + env(safe-area-inset-bottom));

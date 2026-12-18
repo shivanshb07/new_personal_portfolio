@@ -39,7 +39,7 @@ export function Header() {
     <>
       <header className="sticky top-0 z-[52] flex items-center justify-between gap-3 border-b border-line px-[clamp(20px,4vw,56px)] py-3.5 backdrop-blur-[14px]">
         <TransitionLink
-          href="/#top"
+          href="/"
           label="Home"
           onClick={() => setOpen(false)}
           aria-label={`${site.firstName} ${site.lastName}, back to top`}

@@ -12,7 +12,7 @@ import { Work } from "@/components/sections/Work";
 
 export default function Home() {
   return (
-    <main id="top" className="relative">
+    <main className="relative">
       <Hero />
       <Marquee />
       <About />

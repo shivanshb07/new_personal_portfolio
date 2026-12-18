@@ -5,7 +5,7 @@ import { Section } from "../Section";
 
 export function Posts() {
   return (
-    <Section id="posts">
+    <Section id="linkedin">
       <div className="stagger-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5">
         {posts.map((post, i) => (
           <MaybeLink

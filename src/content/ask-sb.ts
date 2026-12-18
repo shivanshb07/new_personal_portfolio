@@ -29,6 +29,8 @@ export const askSB = {
   /** Above the questions, before and after the first one is asked. */
   firstLabel: "Pick a question",
   nextLabel: "Ask something else",
+  /** Shown in the side panel once every question has been asked. */
+  allAsked: "That's everything for now. For anything else, reach out through the Contact section.",
   /** The line at the bottom of the chat. */
   footer: "Tap a question to see the answer.",
 

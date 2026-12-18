@@ -27,7 +27,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
     { title: "Outcome", text: project.outcome },
   ];
   return (
-    <main id="top" className="relative">
+    <main className="relative">
       <article className="wrap flex flex-col gap-8 py-[clamp(32px,6vw,64px)]">
         <TransitionLink href="/#work" label="All work" className="label inline-flex min-h-11 items-center self-start hover:text-fg">
           ← Back to all work

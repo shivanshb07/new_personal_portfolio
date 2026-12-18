@@ -4,7 +4,7 @@ import { AskSB } from "@/components/AskSB";
 import { Background } from "@/components/Background";
 import { Header } from "@/components/Header";
 import { Loader } from "@/components/Loader";
-import { TransitionProvider } from "@/components/Transition";
+import { BackToTop, TransitionProvider } from "@/components/Transition";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <span>
               © {site.year} {site.firstName} {site.lastName}
             </span>
-            <a href="#top" className="hover:text-fg">Back to top ↑</a>
+            <BackToTop className="cursor-pointer uppercase hover:text-fg" />
           </footer>
           <AskSB />
         </TransitionProvider>

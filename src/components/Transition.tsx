@@ -95,6 +95,21 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
   );
 }
 
+/** Scrolls to the top of the page and drops any #section from the address. */
+export function scrollToTop() {
+  scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+}
+
+/** The footer link back to the top of the page. */
+export function BackToTop({ className }: { className?: string }) {
+  return (
+    <button type="button" onClick={scrollToTop} className={className}>
+      Back to top ↑
+    </button>
+  );
+}
+
 /** A link that plays the curtain between pages, and scrolls normally within one. */
 export function TransitionLink({ href, label, ...props }: ComponentProps<typeof Link> & { href: string; label: string }) {
   const { go } = useContext(TransitionContext);
@@ -104,6 +119,12 @@ export function TransitionLink({ href, label, ...props }: ComponentProps<typeof 
       onNavigate={(e) => {
         const target = new URL(href, location.href);
         if (target.pathname === location.pathname) {
+          // A link to this page with no section goes back to the top, and clears the section from the address.
+          if (!target.hash) {
+            e.preventDefault();
+            scrollToTop();
+            return;
+          }
           // Next.js ignores a repeat click on the same section, so scroll there ourselves.
           if (target.hash && target.hash === location.hash) {
             e.preventDefault();

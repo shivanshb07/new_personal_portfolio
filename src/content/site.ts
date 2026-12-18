@@ -40,7 +40,7 @@ export const sections: SectionHeading[] = [
   { id: "work", nav: "Work", before: "Things I've ", silver: "built", after: "." },
   { id: "interests", nav: "Interests", before: "Beyond ", silver: "work", after: "." },
   { id: "highlights", nav: "Highlights", before: "Moments that ", silver: "shaped me", after: "." },
-  { id: "posts", nav: "Writing", before: "From ", silver: "LinkedIn", after: "." },
+  { id: "linkedin", nav: "Writing", before: "From ", silver: "LinkedIn", after: "." },
   { id: "contact", nav: "Contact", before: "Let's build ", silver: "something", after: "." },
 ];
 

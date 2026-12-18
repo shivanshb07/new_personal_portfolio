@@ -53,8 +53,8 @@ export function AskSB() {
     }, 900);
   };
 
-  const left = questions.filter((q) => !asked.includes(q.question));
-  const choices = left.length ? left : questions;
+  // A question that has been asked is never offered again.
+  const choices = questions.filter((q) => !asked.includes(q.question));
   const started = asked.length > 0;
 
   // After each new message, bring the latest question to the top of the chat,
@@ -83,8 +83,10 @@ export function AskSB() {
           {started && (
             <aside className="ask-rail" aria-label="More questions">
               <p className="label !text-[10.5px]">{askSB.nextLabel}</p>
-              <div className="ask-rail-list">{questionButtons}</div>
-              <p className="ask-rail-footer label !text-[10px] !normal-case">{askSB.footer}</p>
+              <div className="ask-rail-list">
+                {questionButtons.length ? questionButtons : <p className="text-sm leading-relaxed text-mut">{askSB.allAsked}</p>}
+              </div>
+              {choices.length > 0 && <p className="ask-rail-footer label !text-[10px] !normal-case">{askSB.footer}</p>}
             </aside>
           )}
           <section className="ask-panel" aria-label="Chat with Ask SB">

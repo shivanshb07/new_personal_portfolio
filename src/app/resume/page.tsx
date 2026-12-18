@@ -17,7 +17,7 @@ const download = (
 
 export default function ResumePage() {
   return (
-    <main id="top" className="relative">
+    <main className="relative">
       <article className="wrap flex flex-col gap-7 pt-5 pb-[clamp(32px,6vw,64px)]">
         <BackButton />
         <div className="enter flex flex-wrap items-end justify-between gap-5">
