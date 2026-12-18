@@ -40,7 +40,7 @@ export const askSB = {
     },
     {
       question: "What does Shivansh do?",
-      text: "[Shivansh is a (your role) based in (City), focused on (focus area).] The About section has the full story.",
+      text: "Shivansh is a backend engineer with 2+ years of experience building scalable systems in Java, Spring Boot, Kafka and microservices. Most recently, Shivansh was a Technical Project Manager at Radiansys, leading the backend of their VFX AI project. The About section has the full story.",
     },
     {
       question: "What are Shivansh's best projects?",

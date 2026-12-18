@@ -488,13 +488,18 @@ a.card:active {
     background: var(--bg2);
   }
 }
-.ask-panel {
+.ask-wrap {
   position: fixed;
   right: 24px;
   bottom: 100px;
   z-index: 49;
-  width: 380px;
   height: min(580px, calc(100dvh - 140px));
+  display: flex;
+  align-items: stretch;
+}
+.ask-panel {
+  position: relative;
+  width: 380px;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--line);
@@ -505,13 +510,95 @@ a.card:active {
   transform-origin: bottom right;
   animation: ask-in 0.45s var(--ease) both;
 }
+/* The questions left after the first one, on a frosted rail joined to the chat's left side. */
+.ask-rail {
+  width: 250px;
+  margin: 28px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 12px 12px 16px;
+  border: 1px solid var(--line);
+  border-right: 0;
+  border-radius: 20px 0 0 20px;
+  background: color-mix(in srgb, var(--bg2) 55%, transparent);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: -18px 24px 50px rgb(0 0 0 / 0.3);
+  animation: ask-rail 0.5s var(--ease) both;
+}
+.ask-rail-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ask-rail .ask-question {
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+}
+.ask-rail-footer {
+  text-align: center;
+}
+.ask-question:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@keyframes ask-rail { from { opacity: 0; transform: translateX(40px); } }
+@keyframes ask-strip { from { opacity: 0; transform: translateY(24px); } }
 @media (max-width: 760px) {
-  .ask-panel {
+  .ask-wrap {
     inset: auto 0 0 0;
-    width: auto;
     height: 88dvh;
+  }
+  .ask-panel {
+    width: auto;
+    flex: 1;
+    min-width: 0;
     border-radius: 24px 24px 0 0;
     transform-origin: bottom center;
+  }
+  /* On phones the rail becomes a frosted strip of questions you swipe along, at the bottom of the chat. */
+  .ask-rail {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    width: auto;
+    margin: 0;
+    gap: 8px;
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+    animation-name: ask-strip;
+  }
+  .ask-rail > .label {
+    padding-left: 16px;
+  }
+  .ask-rail-list {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 16px;
+    scrollbar-width: none;
+  }
+  .ask-rail .ask-question {
+    flex: none;
+    max-width: 78vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ask-rail-footer {
+    display: none;
+  }
+  .ask-started .ask-panel > div:last-child {
+    padding-bottom: 110px;
   }
   .ask-launcher {
     right: 16px;

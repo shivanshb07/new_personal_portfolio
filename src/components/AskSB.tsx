@@ -18,6 +18,8 @@ export function AskSB() {
   const launcher = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
+  const scroller = useRef<HTMLDivElement>(null);
+  const latestQuestion = useRef<HTMLDivElement>(null);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -53,39 +55,69 @@ export function AskSB() {
 
   const left = questions.filter((q) => !asked.includes(q.question));
   const choices = left.length ? left : questions;
+  const started = asked.length > 0;
+
+  // After each new message, bring the latest question to the top of the chat,
+  // so its answer reads from the start instead of being pushed out of view.
+  useEffect(() => {
+    const log = scroller.current;
+    const question = latestQuestion.current;
+    if (!log) return;
+    if (question) log.scrollTo({ top: question.offsetTop - 16, behavior: "smooth" });
+    else log.scrollTop = 0;
+  }, [messages, typing]);
+
+  const lastQuestion = messages.map((m) => m.from).lastIndexOf("me");
+
+  const questionButtons = choices.map((q) => (
+    <button key={q.question} type="button" className="ask-question" disabled={typing} onClick={() => ask(q)}>
+      {q.question}
+    </button>
+  ));
 
   return (
     <>
       {open && (
-        <section className="ask-panel" aria-label="Chat with Ask SB">
-          <div className="flex items-center gap-3 border-b border-line py-3.5 pr-4 pl-[18px]">
-            <Emblem size={40} />
-            <div className="min-w-0 flex-1">
-              <p className="font-display text-base font-semibold">Ask SB</p>
-              <p className="label flex items-center gap-1.5 !text-[10.5px]">
-                <span className="size-1.5 rounded-full bg-acc" />
-                {askSB.subtitle}
-              </p>
+        <div className={`ask-wrap${started ? " ask-started" : ""}`}>
+          {/* Once a question is asked, the rest move to this blurred rail beside the chat. */}
+          {started && (
+            <aside className="ask-rail" aria-label="More questions">
+              <p className="label !text-[10.5px]">{askSB.nextLabel}</p>
+              <div className="ask-rail-list">{questionButtons}</div>
+              <p className="ask-rail-footer label !text-[10px] !normal-case">{askSB.footer}</p>
+            </aside>
+          )}
+          <section className="ask-panel" aria-label="Chat with Ask SB">
+            <div className="flex items-center gap-3 border-b border-line py-3.5 pr-4 pl-[18px]">
+              <Emblem size={40} />
+              <div className="min-w-0 flex-1">
+                <p className="font-display text-base font-semibold">Ask SB</p>
+                <p className="label flex items-center gap-1.5 !text-[10.5px]">
+                  <span className="size-1.5 rounded-full bg-acc" />
+                  {askSB.subtitle}
+                </p>
+              </div>
+              <button
+                ref={closeButton}
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close chat"
+                className="flex size-11 items-center justify-center rounded-full border border-line bg-bg2"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
             </div>
-            <button
-              ref={closeButton}
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close chat"
-              className="flex size-11 items-center justify-center rounded-full border border-line bg-bg2"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
-            </button>
-          </div>
 
-          {/* column-reverse keeps the newest message in view as the chat grows. */}
-          <div className="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto overscroll-contain p-4">
-            <div className="flex flex-col gap-2.5">
+            <div ref={scroller} className="relative flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto overscroll-contain p-4">
               <div className="flex flex-col gap-2.5" aria-live="polite">
                 {messages.map((m, i) => (
-                  <div key={i} className={`ask-msg ${m.from === "me" ? "ask-me" : "ask-bot"}`}>
+                  <div
+                    key={i}
+                    ref={i === lastQuestion ? latestQuestion : undefined}
+                    className={`ask-msg ${m.from === "me" ? "ask-me" : "ask-bot"}`}
+                  >
                     <p>{m.text}</p>
                     {m.groups?.map((g) => (
                       <div key={g.title} className="mt-2.5 flex flex-col gap-1.5 border-t border-line pt-2.5">
@@ -100,26 +132,23 @@ export function AskSB() {
                   </div>
                 ))}
               </div>
-              {typing ? (
+              {typing && (
                 <div className="ask-msg ask-bot flex gap-[5px] !py-[15px]" aria-label="Ask SB is typing">
                   <span className="ask-dot" />
                   <span className="ask-dot" />
                   <span className="ask-dot" />
                 </div>
-              ) : (
+              )}
+              {!started && (
                 <div className="flex flex-col gap-2 pt-1">
-                  <p className="label !text-[10.5px]">{asked.length ? askSB.nextLabel : askSB.firstLabel}</p>
-                  {choices.map((q) => (
-                    <button key={q.question} type="button" className="ask-question" onClick={() => ask(q)}>
-                      {q.question}
-                    </button>
-                  ))}
+                  <p className="label !text-[10.5px]">{askSB.firstLabel}</p>
+                  {questionButtons}
                 </div>
               )}
             </div>
-          </div>
-          <p className="label px-3 pb-3 text-center !text-[10px] !normal-case">{askSB.footer}</p>
-        </section>
+            {!started && <p className="label px-3 pb-3 text-center !text-[10px] !normal-case">{askSB.footer}</p>}
+          </section>
+        </div>
       )}
 
       <div className="ask-launcher">
