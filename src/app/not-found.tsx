@@ -37,8 +37,8 @@ export default function NotFound() {
             </g>
             <circle className="spin-back" cx="110" cy="110" r="46" fill="none" stroke="var(--line)" strokeWidth="2" strokeDasharray="16 8" />
             <g style={{ fontFamily: "var(--font-display)" }} fontWeight="700" fontSize="40" fill="url(#nf-o)" textAnchor="middle">
-              <text x="94" y="124">S</text>
-              <text x="124" y="124">B</text>
+              {/* One word, anchored at the exact centre, so "SB" sits in the middle of the 0. */}
+              <text x="110" y="110" dominantBaseline="central" letterSpacing="0">SB</text>
             </g>
           </svg>
         </span>
